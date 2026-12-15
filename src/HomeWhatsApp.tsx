@@ -1,142 +1,389 @@
 import React from 'react';
-import { ArrowRight, BadgeCheck, CalendarClock, Check, CheckCheck, ChevronDown, Clock3, MessageCircle, MoonStar, Phone, Scissors, ShoppingBag, Sparkles, Store, Users, Wrench } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  ArrowRight, ArrowUpRight, BadgeCheck, BatteryFull, BellRing, CalendarClock, Check, CheckCheck,
+  ChevronDown, Clock3, MessageCircle, Mic, MoonStar, MoreVertical, Paperclip, Phone, Play,
+  Scissors, ShoppingBag, Signal, Smile, Sparkles, Store, Users, Video, Wifi, Wrench, Zap,
+} from 'lucide-react';
 import './HomeWhatsApp.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const wa = (msg: string) => `https://wa.me/5561981240476?text=${encodeURIComponent(msg)}`;
 const WA_MAIN = wa('Oi! Vi o site da Wuniflow e quero ver funcionando no meu número.');
 const WA_DEMO = wa('Oi! Vi o site da Wuniflow e quero uma demonstração com os produtos e preços do meu negócio.');
 const WA_PRICE = wa('Oi! Vi o site da Wuniflow. Quanto custa para o meu negócio?');
 
-function PhoneDemo() {
+function Ticks() {
+  return <CheckCheck size={15} strokeWidth={2.4} className="hwTicks" aria-hidden="true" />;
+}
+
+/** Mockup realista de celular com conversa de WhatsApp (modo escuro, fiel à interface). */
+function PhoneDemo({ variant = 'hero' }: { variant?: 'hero' | 'demo' }) {
   return (
-    <div className="hwPhone" role="img" aria-label="Demonstração de conversa no WhatsApp: cliente chama às 22h41, recebe resposta na hora, tira dúvida e fecha o pedido com Pix confirmado">
-      <div className="hwPhoneTop"><span className="hwAvatar">W</span><div><b>Seu negócio</b><small>online agora</small></div><span className="hwClock">22:41</span></div>
-      <div className="hwChat">
-        <p className="hwMsg in">Oi! Vocês ainda estão atendendo? Quanto custa?<small>22:41</small></p>
-        <p className="hwMsg out">Oi! Estou por aqui 😊 Te passo o preço e já deixo seu pedido pronto. Quer que eu reserve?<small>22:41 <CheckCheck size={13}/></small></p>
-        <p className="hwMsg in">Quero! Aceita Pix?<small>22:42</small></p>
-        <p className="hwMsg out">Aceita sim. Pedido fechado e Pix confirmado ✅ Obrigado!<small>22:42 <CheckCheck size={13}/></small></p>
-        <div className="hwBadge"><BadgeCheck size={16}/> Pedido fechado enquanto você dormia</div>
+    <div className={`hwStage hwStage-${variant}`}>
+      <div className="hwHalo" aria-hidden="true" />
+      <div className="hwRing hwRingA" aria-hidden="true" />
+      <div className="hwRing hwRingB" aria-hidden="true" />
+
+      <div className="hwFloatCard hwFloatNotif" aria-hidden="true">
+        <span className="hwFloatIcon hwFloatIconGreen"><MessageCircle size={17} /></span>
+        <span><b>Novo cliente</b><small>chamou às 22:41</small></span>
+        <em>agora</em>
+      </div>
+      <div className="hwFloatCard hwFloatPix" aria-hidden="true">
+        <span className="hwFloatIcon hwFloatIconPix"><Zap size={17} /></span>
+        <span><b>Pix confirmado</b><small>pedido fechado · 22:42</small></span>
+        <BadgeCheck size={19} className="hwFloatCheck" />
+      </div>
+      <div className="hwFloatCard hwFloatFast" aria-hidden="true">
+        <span className="hwFloatIcon hwFloatIconPurple"><Clock3 size={17} /></span>
+        <span><b>Resposta na hora</b><small>sem deixar o cliente esperando</small></span>
+      </div>
+
+      <div
+        className="hwPhone"
+        role="img"
+        aria-label="Celular mostrando conversa no WhatsApp: cliente chama às 22h41, recebe resposta na hora, tira dúvida e fecha o pedido com Pix confirmado às 22h42"
+      >
+        <span className="hwBtn hwBtnVolUp" aria-hidden="true" />
+        <span className="hwBtn hwBtnVolDown" aria-hidden="true" />
+        <span className="hwBtn hwBtnPower" aria-hidden="true" />
+        <div className="hwScreen">
+          <div className="hwStatusBar" aria-hidden="true">
+            <span>22:42</span>
+            <span className="hwIsland" />
+            <span className="hwStatusIcons"><Signal size={13} /><Wifi size={13} /><BatteryFull size={17} /></span>
+          </div>
+
+          <div className="hwWaHeader">
+            <span className="hwBack" aria-hidden="true">‹</span>
+            <span className="hwAvatar" aria-hidden="true">S<span className="hwOnlineDot" /></span>
+            <span className="hwWaWho"><b>Seu negócio</b><small>online agora</small></span>
+            <span className="hwWaActions" aria-hidden="true"><Video size={19} /><Phone size={17} /><MoreVertical size={18} /></span>
+          </div>
+
+          <div className="hwChat">
+            <span className="hwDateChip">HOJE</span>
+            <p className="hwEncrypt">As mensagens desta conversa são protegidas com criptografia de ponta a ponta.</p>
+
+            <p className="hwMsg hwIn">Oi! Vocês ainda estão atendendo?<br />Quanto custa?<span className="hwMeta">22:41</span></p>
+            <p className="hwMsg hwOut">Oi! Estou por aqui 😊 Te passo o preço e já deixo seu pedido pronto. Quer que eu reserve para você?<span className="hwMeta">22:41 <Ticks /></span></p>
+            <p className="hwMsg hwIn">Quero! Aceita Pix?<span className="hwMeta">22:42</span></p>
+            <div className="hwMsg hwOut hwOrderCard">
+              <span className="hwOrderTop"><BadgeCheck size={16} /> Pedido fechado</span>
+              <span className="hwOrderLine"><span>Pagamento</span><b>Pix confirmado</b></span>
+              <span className="hwOrderLine"><span>Status</span><b>Reservado para você</b></span>
+              <span className="hwMeta">22:42 <Ticks /></span>
+            </div>
+            <p className="hwMsg hwOut">Prontinho, obrigado pela preferência! 🙏<span className="hwMeta">22:42 <Ticks /></span></p>
+          </div>
+
+          <div className="hwComposer" aria-hidden="true">
+            <span className="hwComposerBox"><Smile size={20} /><span>Mensagem</span><Paperclip size={18} /></span>
+            <span className="hwMic"><Mic size={19} /></span>
+          </div>
+          <span className="hwHomeBar" aria-hidden="true" />
+        </div>
+        <span className="hwGlass" aria-hidden="true" />
       </div>
     </div>
   );
 }
 
 const pains = [
-  { icon: Clock3, title: 'Mensagem sem resposta', text: 'Cliente pergunta o preço, ninguém vê a tempo, ele some — e compra de quem respondeu primeiro.' },
-  { icon: MoonStar, title: 'Fora do horário', text: 'À noite, no domingo e no feriado a venda acontece sem você. Seu WhatsApp não precisa dormir junto.' },
-  { icon: Users, title: 'Equipe ocupada', text: 'Quem está atendendo no balcão não consegue responder o WhatsApp ao mesmo tempo. Um dos dois perde.' },
+  { icon: Clock3, time: '14:00', title: 'Mensagem sem resposta', text: 'Cliente pergunta o preço, ninguém vê a tempo, ele some — e compra de quem respondeu primeiro.' },
+  { icon: MoonStar, time: '22:41', title: 'Fora do horário', text: 'À noite, no domingo e no feriado a venda acontece sem você. Seu WhatsApp não precisa dormir junto.' },
+  { icon: Users, time: '18:30', title: 'Equipe ocupada', text: 'Quem está atendendo no balcão não consegue responder o WhatsApp ao mesmo tempo. Um dos dois perde.' },
 ];
+
 const niches = [
-  { icon: Scissors, title: 'Barbearia', text: 'Agenda o sábado na sexta à noite, sem você parar o corte para responder.' },
-  { icon: Store, title: 'Pizzaria e delivery', text: 'Fecha pedido no pico de sexta, quando o telefone não para.' },
-  { icon: ShoppingBag, title: 'Loja', text: 'Responde preço e disponibilidade na hora, mesmo com a loja cheia.' },
-  { icon: Sparkles, title: 'Lava-jato e estética', text: 'Marca horário e passa valores enquanto você está no serviço.' },
-  { icon: CalendarClock, title: 'Clínica e serviços', text: 'Agendamento e dúvidas respondidos fora do horário comercial.' },
-  { icon: Wrench, title: 'Assistência e instalação', text: 'Orçamento inicial e visita combinados sem deixar o cliente esperando.' },
+  { icon: Scissors, title: 'Barbearia', text: 'Agenda o sábado na sexta à noite, sem você parar o corte para responder.', scene: '“Tem horário sábado de manhã?”' },
+  { icon: Store, title: 'Pizzaria e delivery', text: 'Fecha pedido no pico de sexta, quando o telefone não para.', scene: '“Uma grande de calabresa, por favor”' },
+  { icon: ShoppingBag, title: 'Loja', text: 'Responde preço e disponibilidade na hora, mesmo com a loja cheia.', scene: '“Ainda tem no tamanho M?”' },
+  { icon: Sparkles, title: 'Lava-jato e estética', text: 'Marca horário e passa valores enquanto você está no serviço.', scene: '“Quanto sai a lavagem completa?”' },
+  { icon: CalendarClock, title: 'Clínica e serviços', text: 'Agendamento e dúvidas respondidos fora do horário comercial.', scene: '“Consigo remarcar para quinta?”' },
+  { icon: Wrench, title: 'Assistência e instalação', text: 'Orçamento inicial e visita combinados sem deixar o cliente esperando.', scene: '“Vocês fazem visita hoje?”' },
 ];
+
 const faqs = [
   ['Preciso trocar meu número?', 'Não. Funciona no WhatsApp que você já usa, com seus clientes chamando no mesmo número de sempre.'],
   ['E se o cliente quiser falar com gente?', 'A conversa passa para você na hora, com tudo que já foi conversado. O cliente nunca fica preso.'],
   ['Serve para o meu negócio?', 'Se seu cliente chama no WhatsApp para pedir preço, horário ou fazer pedido, serve.'],
   ['Quanto custa?', 'Depende do tamanho do seu atendimento. Chama no WhatsApp que eu te passo o valor para o seu caso, sem compromisso.'],
 ];
+
+/** Só os projetos mais fortes para negócio local. */
 const projects = [
-  { name: 'Barbearia Quaresma', tag: 'Site · Barbearia', text: 'Serviços, galeria e agendamento pelo WhatsApp.', image: '/assets/portfolio-barbearia-quaresma.jpg', href: 'https://barbearia-quaresma.vercel.app/' },
-  { name: 'HI TECH', tag: 'Site · Estética automotiva', text: 'Serviços e agendamento com apresentação premium.', image: '/assets/portfolio-hi-tech.jpg', href: 'https://hi-tech-alpha.vercel.app' },
-  { name: 'AxéHub', tag: 'Plataforma digital', text: 'Gestão completa para casas de axé.', image: '/assets/portfolio-axehub-v3.webp', href: 'https://axehub.pro' },
-  { name: 'NYX Tarot', tag: 'Experiência digital', text: 'Atendimento e agendamento pelo WhatsApp.', image: '/assets/portfolio-nyx-tarot.jpg', href: 'https://nyx-tarot.lovable.app' },
+  {
+    name: 'Barbearia Quaresma', tag: 'Barbearia · Ceilândia', index: '01',
+    text: 'Serviços, galeria de trabalhos e agendamento direto pelo WhatsApp — vitrine que transforma visita em horário marcado.',
+    image: '/assets/portfolio-barbearia-quaresma.jpg', href: 'https://barbearia-quaresma.vercel.app/',
+  },
+  {
+    name: 'HI TECH', tag: 'Estética automotiva', index: '02',
+    text: 'Apresentação premium de serviços e agendamento, com visual que valoriza o trabalho antes do primeiro contato.',
+    image: '/assets/portfolio-hi-tech.jpg', href: 'https://hi-tech-alpha.vercel.app',
+  },
 ];
 
 export default function HomeWhatsApp() {
-  return (<>
-    <section className="hwHero" id="inicio">
-      <div className="hwGlow" aria-hidden="true" />
-      <div className="hwHeroInner">
-        <div className="hwCopy">
-          <span className="hwEyebrow">WuniFlow Soluções Digitais</span>
-          <h1>Seu WhatsApp vendendo <em>enquanto você dorme</em></h1>
-          <p>Cliente chamou, resposta na hora. Preço, dúvida, horário e pedido fechado — mesmo à noite, no domingo e com você atendendo. Sem contratar ninguém.</p>
-          <div className="hwActions">
-            <a className="hwPrimary" href={WA_MAIN} target="_blank" rel="noopener noreferrer">Ver funcionando no meu número <ArrowRight size={18}/></a>
-            <a className="hwSecondary" href="#demonstracao">Ver a demonstração</a>
-          </div>
-          <ul className="hwProof">
-            <li><Check size={15}/> Atende em segundos</li>
-            <li><Check size={15}/> Funciona no seu número</li>
-            <li><Check size={15}/> Passa para você quando o cliente quer falar com gente</li>
-          </ul>
+  const rootRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo('.hwHero .hwReveal',
+        { y: 36, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', stagger: 0.09 });
+      gsap.fromTo('.hwStage-hero .hwPhone',
+        { y: 54, rotate: 3, autoAlpha: 0 },
+        { y: 0, rotate: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out', delay: 0.15 });
+      gsap.fromTo('.hwStage-hero .hwFloatCard',
+        { y: 22, autoAlpha: 0, scale: 0.94 },
+        { y: 0, autoAlpha: 1, scale: 1, duration: 0.7, ease: 'power3.out', stagger: 0.14, delay: 0.55 });
+
+      gsap.utils.toArray<HTMLElement>('.hwFloatCard').forEach((card, i) => {
+        gsap.to(card, {
+          y: i % 2 ? 9 : -9, duration: 2.6 + i * 0.35, ease: 'sine.inOut', yoyo: true, repeat: -1,
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>('.hwScrollReveal').forEach((el) => {
+        gsap.fromTo(el,
+          { y: 44, autoAlpha: 0 },
+          {
+            y: 0, autoAlpha: 1, duration: 0.85, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+          });
+      });
+
+      gsap.utils.toArray<HTMLElement>('.hwMsg').forEach((msg, i) => {
+        gsap.fromTo(msg,
+          { y: 14, scale: 0.96, autoAlpha: 0 },
+          {
+            y: 0, scale: 1, autoAlpha: 1, duration: 0.5, ease: 'power3.out', delay: (i % 6) * 0.16,
+            scrollTrigger: { trigger: msg.closest('.hwPhone'), start: 'top 82%', once: true },
+          });
+      });
+
+      gsap.to('.hwStage-demo .hwPhone', {
+        y: -26, ease: 'none',
+        scrollTrigger: { trigger: '.hwDemo', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
+      });
+      gsap.to('.hwHeroOrbA', {
+        y: 70, x: -30, ease: 'none',
+        scrollTrigger: { trigger: '.hwHero', start: 'top top', end: 'bottom top', scrub: 0.8 },
+      });
+    }, root);
+
+    const stage = root.querySelector<HTMLElement>('.hwStage-hero');
+    const phone = root.querySelector<HTMLElement>('.hwStage-hero .hwPhone');
+    let onMove: ((e: PointerEvent) => void) | undefined;
+    let onLeave: (() => void) | undefined;
+    if (stage && phone && window.matchMedia('(pointer: fine)').matches) {
+      onMove = (e) => {
+        const r = stage.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(phone, { rotateY: x * 9, rotateX: -y * 7, duration: 0.55, ease: 'power3.out', transformPerspective: 1100 });
+      };
+      onLeave = () => gsap.to(phone, { rotateY: 0, rotateX: 0, duration: 0.7, ease: 'power3.out' });
+      stage.addEventListener('pointermove', onMove);
+      stage.addEventListener('pointerleave', onLeave);
+    }
+
+    return () => {
+      if (stage && onMove) stage.removeEventListener('pointermove', onMove);
+      if (stage && onLeave) stage.removeEventListener('pointerleave', onLeave);
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <div className="hw" ref={rootRef}>
+      {/* HERO — base branca premium, roxo/magenta como acento */}
+      <section className="hwHero" id="inicio">
+        <div className="hwHeroMesh" aria-hidden="true">
+          <span className="hwHeroOrb hwHeroOrbA" />
+          <span className="hwHeroOrb hwHeroOrbB" />
+          <span className="hwHeroGrid" />
         </div>
-        <PhoneDemo />
-      </div>
-    </section>
+        <div className="hwHeroInner">
+          <div className="hwCopy">
+            <span className="hwEyebrow hwReveal"><span className="hwEyebrowDot" /> WuniFlow Soluções Digitais</span>
+            <h1 className="hwReveal">Seu WhatsApp vendendo <em>enquanto você dorme</em></h1>
+            <p className="hwReveal">Cliente chamou, resposta na hora. Preço, dúvida, horário e pedido fechado — mesmo à noite, no domingo e com você atendendo. Sem contratar ninguém.</p>
+            <div className="hwActions hwReveal">
+              <a className="hwPrimary" href={WA_MAIN} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={19} /> Ver funcionando no meu número <ArrowRight size={18} />
+              </a>
+              <a className="hwSecondary" href="#demonstracao"><Play size={16} /> Ver a demonstração</a>
+            </div>
+            <ul className="hwProof hwReveal">
+              <li><Check size={15} /> Atende em segundos</li>
+              <li><Check size={15} /> Funciona no seu número</li>
+              <li><Check size={15} /> Passa para você quando o cliente quer falar com gente</li>
+            </ul>
+          </div>
+          <PhoneDemo variant="hero" />
+        </div>
+        <div className="hwMarquee" aria-hidden="true">
+          <div className="hwMarqueeTrack">
+            {[...niches, ...niches].map((n, i) => <span key={i}>{n.title}<i /></span>)}
+          </div>
+        </div>
+      </section>
 
-    <section className="hwSection hwPain" aria-labelledby="hw-pain-title">
-      <span className="hwKicker">O que você perde hoje</span>
-      <h2 id="hw-pain-title">Você respondeu 2 horas depois.<br/><em>Ele já comprou do concorrente.</em></h2>
-      <div className="hwGrid3">{pains.map(({icon:Icon,title,text}) => (
-        <article key={title}><Icon size={26}/><h3>{title}</h3><p>{text}</p></article>))}
-      </div>
-    </section>
+      {/* DOR */}
+      <section className="hwSection hwPain" aria-labelledby="hw-pain-title">
+        <div className="hwHead hwScrollReveal">
+          <span className="hwKicker">O que você perde hoje</span>
+          <h2 id="hw-pain-title">Você respondeu 2 horas depois.<br /><em>Ele já comprou do concorrente.</em></h2>
+        </div>
+        <div className="hwTimeline hwScrollReveal" aria-hidden="true">
+          <span className="hwTlItem"><b>14:00</b><small>Cliente pergunta o preço</small></span>
+          <span className="hwTlLine"><i /></span>
+          <span className="hwTlItem hwTlBad"><b>16:00</b><small>Você responde</small></span>
+          <span className="hwTlLine"><i /></span>
+          <span className="hwTlItem hwTlBad"><b>16:02</b><small>Visualizou · não respondeu</small></span>
+        </div>
+        <div className="hwGrid3">
+          {pains.map(({ icon: Icon, time, title, text }) => (
+            <article key={title} className="hwCard hwScrollReveal">
+              <span className="hwCardTime">{time}</span>
+              <span className="hwCardIcon"><Icon size={24} /></span>
+              <h3>{title}</h3><p>{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    <section className="hwSection hwDemo" id="demonstracao" aria-labelledby="hw-demo-title">
-      <div>
-        <span className="hwKicker">Demonstração</span>
-        <h2 id="hw-demo-title">Olha o que acontece no seu WhatsApp</h2>
-        <p>22h41, cliente chama. Resposta na hora, dúvida tirada, Pix e pedido fechado — enquanto você dorme, descansa ou atende quem está na sua frente.</p>
-        <a className="hwPrimary" href={WA_DEMO} target="_blank" rel="noopener noreferrer">Quero uma demonstração com meus produtos e preços <ArrowRight size={18}/></a>
-      </div>
-      <PhoneDemo />
-    </section>
+      {/* DEMONSTRAÇÃO — seção escura de contraste */}
+      <section className="hwDemo" id="demonstracao" aria-labelledby="hw-demo-title">
+        <div className="hwDemoMesh" aria-hidden="true"><span className="hwDemoOrb" /><span className="hwHeroGrid hwGridDark" /></div>
+        <div className="hwDemoInner">
+          <div className="hwDemoCopy hwScrollReveal">
+            <span className="hwKicker hwKickerLight"><BellRing size={14} /> Demonstração</span>
+            <h2 id="hw-demo-title">Olha o que acontece<br />no seu <em>WhatsApp</em></h2>
+            <p>22h41, cliente chama. Resposta na hora, dúvida tirada, Pix e pedido fechado — enquanto você dorme, descansa ou atende quem está na sua frente.</p>
+            <ol className="hwDemoSteps">
+              <li><b>22:41</b><span>Cliente chama fora do horário</span></li>
+              <li><b>22:41</b><span>Resposta e preço na hora</span></li>
+              <li><b>22:42</b><span>Pix confirmado, pedido fechado</span></li>
+            </ol>
+            <a className="hwPrimary" href={WA_DEMO} target="_blank" rel="noopener noreferrer">
+              Quero uma demonstração com meus produtos e preços <ArrowRight size={18} />
+            </a>
+          </div>
+          <PhoneDemo variant="demo" />
+        </div>
+      </section>
 
-    <section className="hwSection" id="como-funciona" aria-labelledby="hw-how-title">
-      <span className="hwKicker">Como funciona</span>
-      <h2 id="hw-how-title">Simples de começar, sem trocar nada do que você já usa</h2>
-      <ol className="hwSteps">
-        <li><b>1</b><h3>A gente monta com você</h3><p>Seus produtos, preços, horários e o jeito que você atende.</p></li>
-        <li><b>2</b><h3>Seu WhatsApp responde na hora</h3><p>No número que você já usa, a qualquer hora do dia ou da noite.</p></li>
-        <li><b>3</b><h3>Você entra quando precisa</h3><p>Cliente quer falar com gente? A conversa passa para você, com tudo que já foi conversado.</p></li>
-      </ol>
-    </section>
+      {/* COMO FUNCIONA */}
+      <section className="hwSection" id="como-funciona" aria-labelledby="hw-how-title">
+        <div className="hwHead hwScrollReveal">
+          <span className="hwKicker">Como funciona</span>
+          <h2 id="hw-how-title">Simples de começar, sem trocar<br />nada do que você <em>já usa</em></h2>
+        </div>
+        <ol className="hwSteps">
+          <li className="hwScrollReveal"><span className="hwStepNum">1</span><h3>A gente monta com você</h3><p>Seus produtos, preços, horários e o jeito que você atende.</p></li>
+          <li className="hwScrollReveal"><span className="hwStepNum">2</span><h3>Seu WhatsApp responde na hora</h3><p>No número que você já usa, a qualquer hora do dia ou da noite.</p></li>
+          <li className="hwScrollReveal"><span className="hwStepNum">3</span><h3>Você entra quando precisa</h3><p>Cliente quer falar com gente? A conversa passa para você, com tudo que já foi conversado.</p></li>
+        </ol>
+      </section>
 
-    <section className="hwSection hwNiches" aria-labelledby="hw-niche-title">
-      <span className="hwKicker">Para quem serve</span>
-      <h2 id="hw-niche-title">Se seu cliente chama no WhatsApp, <em>serve para você</em></h2>
-      <div className="hwGrid3">{niches.map(({icon:Icon,title,text}) => (
-        <article key={title}><Icon size={24}/><h3>{title}</h3><p>{text}</p></article>))}
-      </div>
-    </section>
+      {/* NICHOS */}
+      <section className="hwSection hwNiches" aria-labelledby="hw-niche-title">
+        <div className="hwHead hwScrollReveal">
+          <span className="hwKicker">Para quem serve</span>
+          <h2 id="hw-niche-title">Se seu cliente chama no WhatsApp,<br /><em>serve para você</em></h2>
+        </div>
+        <div className="hwGrid3">
+          {niches.map(({ icon: Icon, title, text, scene }) => (
+            <article key={title} className="hwCard hwNicheCard hwScrollReveal">
+              <span className="hwCardIcon"><Icon size={24} /></span>
+              <h3>{title}</h3><p>{text}</p>
+              <span className="hwScene">{scene}</span>
+            </article>
+          ))}
+        </div>
+      </section>
 
-    <section className="hwSection hwFaq" id="duvidas" aria-labelledby="hw-faq-title">
-      <span className="hwKicker">Dúvidas</span>
-      <h2 id="hw-faq-title">Perguntas de quem está pensando em começar</h2>
-      <div>{faqs.map(([q,a]) => (
-        <details key={q}><summary>{q}<ChevronDown size={18}/></summary><p>{a}</p></details>))}
-      </div>
-      <a className="hwTextLink" href={WA_PRICE} target="_blank" rel="noopener noreferrer">Perguntar o valor para o meu caso <ArrowRight size={16}/></a>
-    </section>
+      {/* DÚVIDAS */}
+      <section className="hwSection hwFaq" id="duvidas" aria-labelledby="hw-faq-title">
+        <div className="hwFaqGrid">
+          <div className="hwScrollReveal">
+            <span className="hwKicker">Dúvidas</span>
+            <h2 id="hw-faq-title">Perguntas de quem está pensando em <em>começar</em></h2>
+            <a className="hwTextLink" href={WA_PRICE} target="_blank" rel="noopener noreferrer">
+              Perguntar o valor para o meu caso <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="hwFaqList hwScrollReveal">
+            {faqs.map(([q, a]) => (
+              <details key={q}><summary>{q}<ChevronDown size={18} /></summary><p>{a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-    <section className="hwFinal" id="contato">
-      <span className="hwKicker">Sem compromisso</span>
-      <h2>Quer ver funcionando no seu número?</h2>
-      <p>Em 2 minutos eu te mostro, com os produtos e preços do seu negócio.</p>
-      <a className="hwPrimary hwBig" href={WA_MAIN} target="_blank" rel="noopener noreferrer"><MessageCircle size={20}/> Ver funcionando no meu número</a>
-      <a className="hwPhoneNumber" href={WA_MAIN} target="_blank" rel="noopener noreferrer"><Phone size={16}/> (61) 98124-0476</a>
-    </section>
+      {/* CHAMADA FINAL — gradiente roxo/magenta */}
+      <section className="hwFinal" id="contato">
+        <div className="hwFinalMesh" aria-hidden="true"><span className="hwFinalOrb" /><span className="hwHeroGrid hwGridDark" /></div>
+        <div className="hwFinalInner hwScrollReveal">
+          <span className="hwKicker hwKickerLight">Sem compromisso</span>
+          <h2>Quer ver funcionando<br />no seu número?</h2>
+          <p>Em 2 minutos eu te mostro, com os produtos e preços do seu negócio.</p>
+          <a className="hwPrimary hwPrimaryWhite hwBig" href={WA_MAIN} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={20} /> Ver funcionando no meu número
+          </a>
+          <a className="hwPhoneNumber" href={WA_MAIN} target="_blank" rel="noopener noreferrer">
+            <Phone size={16} /> (61) 98124-0476
+          </a>
+        </div>
+      </section>
 
-    <section className="hwSection hwSecondaryFront" aria-labelledby="hw-more-title">
-      <span className="hwKicker">Também fazemos</span>
-      <h2 id="hw-more-title">Sites e sistemas sob medida</h2>
-      <p className="hwLead">Quando seu negócio precisar de site, sistema ou uma solução feita para a sua rotina, a Wuniflow também constrói.</p>
-      <div className="hwProjects">{projects.map(p => (
-        <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer">
-          <img src={p.image} alt={`Projeto ${p.name}`} loading="lazy" />
-          <span>{p.tag}</span><h3>{p.name}</h3><p>{p.text}</p>
-        </a>))}
-      </div>
-      <a className="hwTextLink" href="/sites">Ver criação de sites <ArrowRight size={16}/></a>
-    </section>
+      {/* PORTFÓLIO — só os melhores, cards grandes de estúdio */}
+      <section className="hwSection hwPortfolio" aria-labelledby="hw-more-title">
+        <div className="hwHead hwHeadRow hwScrollReveal">
+          <div>
+            <span className="hwKicker">Também fazemos</span>
+            <h2 id="hw-more-title">Sites que vendem<br />pelo <em>WhatsApp</em></h2>
+          </div>
+          <p className="hwLead">Quando seu negócio precisar de site ou sistema sob medida, a Wuniflow também constrói — com o mesmo capricho visual.</p>
+        </div>
+        <div className="hwProjects">
+          {projects.map((p) => (
+            <a key={p.name} className="hwProject hwScrollReveal" href={p.href} target="_blank" rel="noopener noreferrer">
+              <span className="hwProjectMedia">
+                <img src={p.image} alt={`Projeto ${p.name}`} loading="lazy" />
+                <span className="hwProjectShine" aria-hidden="true" />
+                <span className="hwProjectOpen">Abrir projeto <ArrowUpRight size={16} /></span>
+              </span>
+              <span className="hwProjectMeta">
+                <span className="hwProjectIndex">{p.index}</span>
+                <span>
+                  <span className="hwProjectTag">{p.tag}</span>
+                  <h3>{p.name}</h3>
+                  <p>{p.text}</p>
+                </span>
+                <ArrowUpRight size={22} className="hwProjectArrow" />
+              </span>
+            </a>
+          ))}
+        </div>
+        <a className="hwTextLink hwScrollReveal" href="/sites">Ver criação de sites <ArrowRight size={16} /></a>
+      </section>
 
-    <a className="hwFloat" href={WA_MAIN} target="_blank" rel="noopener noreferrer" aria-label="Chamar a Wuniflow no WhatsApp"><MessageCircle size={26}/><span>Ver funcionando</span></a>
-  </>);
+      <a className="hwFloat" href={WA_MAIN} target="_blank" rel="noopener noreferrer" aria-label="Chamar a Wuniflow no WhatsApp">
+        <MessageCircle size={26} /><span>Ver funcionando</span>
+      </a>
+    </div>
+  );
 }
