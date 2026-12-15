@@ -271,3 +271,104 @@ footer>small{color:#9a8bab!important}
 .hwNotif b{font:800 14px Manrope,sans-serif}.hwNotif small{color:#aebac1;font:600 12.5px Manrope,sans-serif}
 .hwNotif em{font:600 11.5px Manrope,sans-serif;color:#8696a0;font-style:normal}
 @media(max-width:560px){.hwStats{flex-direction:column}.hwStats>div+div{border-left:0;border-top:1px solid #f0e4f7}.hwMiniChat{min-height:0}}
+
+/* responsividade mobile — correção dos cortes (360/390/412px) */
+html,body{overflow-x:clip;max-width:100%}
+.hw img{max-width:100%}
+.hwCompareGrid,.hwCalcCard,.hwWakeGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hwCalcCard{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.hwCompareGrid>*,.hwCalcCard>*,.hwWakeGrid>*,.hwGrid3>*,.hwSteps>*,.hwProjects>*,.hwHeroInner>*,.hwDemoInner>*,.hwFaqGrid>*{min-width:0}
+.hwCalc h2,.hwWake h2{font-size:clamp(34px,4.4vw,54px);line-height:1.05;font-weight:800;margin:18px 0 16px}
+.hwMiniWrap{width:100%;min-width:0}
+.hwMiniPhone{width:min(330px,100%)}
+.hwOrderCard{min-width:0}
+.hwNotif span{min-width:0}
+.hwNotif small,.hwWaWho small{overflow-wrap:anywhere}
+.hwComposerBox{min-width:0}
+.hwComposerBox span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hwPrimary,.hwSecondary{max-width:100%;text-align:center}
+.hwPrimary svg,.hwSecondary svg{flex:none}
+@media(max-width:860px){
+.hwCompareGrid,.hwCalcCard,.hwWakeGrid{grid-template-columns:minmax(0,1fr)}
+.hwCompareGrid{gap:44px}
+.hwCalcCard{gap:30px;padding:34px 24px;border-radius:28px}
+.hwCalcResult{width:100%;padding:26px 22px}
+.hwCalcResult .hwPrimary{width:100%}
+.hwWakeGrid{gap:40px}
+.hwWake .hwMiniWrap{align-items:center}
+}
+@media(max-width:720px){
+.hwSection,.hwHeroInner,.hwDemoInner,.hwFinalInner{width:calc(100% - 40px)}
+.hwNiches{width:100%;padding-left:20px;padding-right:20px}
+.hwHead{margin-bottom:38px}
+.hwHead h2,.hwFaq h2,.hwCalc h2,.hwWake h2{font-size:clamp(31px,9vw,40px);line-height:1.08;overflow-wrap:break-word}
+.hwDemoCopy h2{font-size:clamp(34px,10vw,44px)}
+.hwFinal h2{font-size:clamp(34px,10.5vw,46px)}
+.hwFinalInner{padding:72px 0}
+.hwBig{width:100%;padding:18px 20px;font-size:16px}
+.hwDemoCopy .hwPrimary{width:100%;padding:16px 18px}
+.hwStage{width:100%;max-width:430px}
+.hwPhone{width:min(340px,100%)}
+.hwFloatCard{max-width:calc(100% - 8px);padding:10px 12px}
+.hwFloatNotif{left:0}
+.hwFloatPix{right:0}
+.hwRingA{width:min(340px,92vw);height:min(340px,92vw)}
+.hwRingB{width:min(430px,118vw);height:min(430px,118vw)}
+.hwEyebrow{letter-spacing:.12em;font-size:10.5px;max-width:100%}
+.hwKicker{letter-spacing:.13em}
+.hwStats{width:100%}
+.hwCard,.hwSteps li{padding:28px 24px}
+.hwScene{max-width:100%;overflow-wrap:anywhere}
+.hwTimeline{gap:14px 10px}
+.hwTlItem{flex:1 1 28%;min-width:0}
+.hwTlItem small{overflow-wrap:anywhere}
+.hwProjectMeta{gap:14px}
+.hwProjectMeta>span:nth-child(2){min-width:0}
+.hwProjectMeta h3{font-size:24px;overflow-wrap:anywhere}
+.hwFaq details{padding:0 20px}
+.hwFaq summary{font-size:15.5px}
+.hwRange span{align-items:flex-start}
+.hwRange b{flex:none;white-space:nowrap}
+.hwCalcResult strong{font-size:clamp(36px,11vw,48px);overflow-wrap:anywhere}
+.hwMiniChat{padding:16px 12px 20px}
+.hwMsg{max-width:88%}
+.hwWaitChip,.hwGoneChip,.hwWakeChip{max-width:100%;text-align:center;flex-wrap:wrap;justify-content:center}
+.hwNotif{padding:12px}
+.hwFloat{right:14px;bottom:14px}
+footer{grid-template-columns:minmax(0,1fr);padding:44px 20px 96px;gap:16px}
+footer>div,footer>small,footer p{grid-column:1;grid-row:auto;min-width:0}
+footer>div{flex-wrap:wrap;gap:10px 18px}
+footer a{overflow-wrap:anywhere}
+.landingHeaderInner{width:calc(100% - 32px)}
+}
+@media(max-width:400px){
+.hwSection,.hwHeroInner,.hwDemoInner,.hwFinalInner{width:calc(100% - 32px)}
+.hwNiches{padding-left:16px;padding-right:16px}
+.hwCopy h1{font-size:clamp(37px,11vw,44px)}
+.hwCopy>p{font-size:16.5px}
+.hwActions .hwPrimary,.hwActions .hwSecondary{width:100%;padding:16px 14px;font-size:15px}
+.hwProof{font-size:13.5px}
+.hwStats>div{padding:14px 16px}
+.hwCalcCard{padding:28px 18px;border-radius:24px}
+.hwCalcResult{padding:24px 18px;border-radius:22px}
+.hwMiniPhone{border-radius:38px;padding:8px}
+.hwMiniScreen{border-radius:31px}
+.hwPhone{border-radius:46px;padding:9px}
+.hwScreen{border-radius:38px}
+.hwGlass{inset:9px;border-radius:38px}
+.hwWaHeader{padding:9px 11px 11px;gap:8px}
+.hwWaActions{gap:12px}
+.hwChat{padding:12px 10px 14px}
+.hwMsg{font-size:14px}
+.hwComposer{padding:8px 8px 6px}
+.hwMic{width:42px;height:42px}
+.hwFloatCard b{font-size:12.5px}
+.hwFloatCard small{font-size:11px}
+.hwFloatIcon{width:34px;height:34px}
+.hwCard,.hwSteps li{padding:26px 22px}
+.hwTimeline{padding:18px}
+.hwProjectMeta{padding:22px 20px 26px}
+.hwProjectIndex{display:none}
+.brandLogo{width:132px}
+footer{padding-left:16px;padding-right:16px}
+}
