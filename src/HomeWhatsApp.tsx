@@ -14,6 +14,7 @@ const wa = (msg: string) => `https://wa.me/5561981240476?text=${encodeURICompone
 const WA_MAIN = wa('Oi! Vi o site da Wuniflow e quero ver funcionando no meu número.');
 const WA_DEMO = wa('Oi! Vi o site da Wuniflow e quero uma demonstração com os produtos e preços do meu negócio.');
 const WA_PRICE = wa('Oi! Vi o site da Wuniflow. Quanto custa para o meu negócio?');
+const WA_SITE = (name: string) => wa(`Oi! Vi a seção de criação de sites no site da Wuniflow, gostei do projeto ${name} e quero um site assim para o meu negócio.`);
 
 function Ticks() {
   return <CheckCheck size={15} strokeWidth={2.4} className="hwTicks" aria-hidden="true" />;
@@ -209,12 +210,18 @@ const faqs = [
 const projects = [
   {
     name: 'Barbearia Quaresma', tag: 'Barbearia · Ceilândia', index: '01',
-    text: 'Serviços, galeria de trabalhos e agendamento direto pelo WhatsApp — vitrine que transforma visita em horário marcado.',
+    result: 'Vitrine que transforma visita em horário marcado.',
+    text: 'Serviços, galeria de trabalhos e agendamento direto pelo WhatsApp, num visual que passa o padrão da barbearia antes do cliente sentar na cadeira.',
+    chips: ['Agendamento pelo WhatsApp', 'Galeria de trabalhos', 'Serviços e preços claros'],
+    domain: 'barbearia-quaresma.vercel.app',
     image: '/assets/portfolio-barbearia-quaresma.jpg', href: 'https://barbearia-quaresma.vercel.app/',
   },
   {
     name: 'HI TECH', tag: 'Estética automotiva', index: '02',
-    text: 'Apresentação premium de serviços e agendamento, com visual que valoriza o trabalho antes do primeiro contato.',
+    result: 'Apresentação premium que valoriza o trabalho antes do primeiro contato.',
+    text: 'Serviços de estética automotiva apresentados com o cuidado que o carro recebe, e caminho curto até o agendamento pelo WhatsApp.',
+    chips: ['Serviços premium', 'Agendamento fácil', 'Visual de estúdio'],
+    domain: 'hi-tech-alpha.vercel.app',
     image: '/assets/portfolio-hi-tech.jpg', href: 'https://hi-tech-alpha.vercel.app',
   },
 ];
@@ -457,33 +464,54 @@ export default function HomeWhatsApp() {
         </div>
       </section>
 
-      {/* PORTFÓLIO — só os melhores, cards grandes de estúdio */}
+      {/* CRIAÇÃO DE SITES — vitrine premium, só os melhores projetos */}
       <section className="hwSection hwPortfolio" aria-labelledby="hw-more-title">
         <div className="hwHead hwHeadRow hwScrollReveal">
           <div>
-            <span className="hwKicker">Também fazemos</span>
-            <h2 id="hw-more-title">Sites que vendem<br />pelo <em>WhatsApp</em></h2>
+            <span className="hwKicker">Criação de sites</span>
+            <h2 id="hw-more-title">Sites com padrão<br />de <em>estúdio</em></h2>
           </div>
-          <p className="hwLead">Quando seu negócio precisar de site ou sistema sob medida, a Wuniflow também constrói — com o mesmo capricho visual.</p>
+          <p className="hwLead">Quando seu negócio precisar de site, a Wuniflow constrói com o mesmo capricho desta página: visual premium, rápido no celular e caminho curto até o seu WhatsApp.</p>
         </div>
         <div className="hwProjects">
-          {projects.map((p) => (
-            <a key={p.name} className="hwProject hwScrollReveal" href={p.href} target="_blank" rel="noopener noreferrer">
-              <span className="hwProjectMedia">
-                <img src={p.image} alt={`Projeto ${p.name}`} loading="lazy" />
-                <span className="hwProjectShine" aria-hidden="true" />
-                <span className="hwProjectOpen">Abrir projeto <ArrowUpRight size={16} /></span>
-              </span>
-              <span className="hwProjectMeta">
-                <span className="hwProjectIndex">{p.index}</span>
-                <span>
-                  <span className="hwProjectTag">{p.tag}</span>
-                  <h3>{p.name}</h3>
-                  <p>{p.text}</p>
-                </span>
-                <ArrowUpRight size={22} className="hwProjectArrow" />
-              </span>
-            </a>
+          {projects.map((p, i) => (
+            <article key={p.name} className={`hwProject hwScrollReveal${i % 2 ? ' hwProjectFlip' : ''}`}>
+              <div className="hwShowcase" aria-hidden="true">
+                <span className="hwShowcaseGlow" />
+                <div className="hwBrowser">
+                  <span className="hwBrowserBar">
+                    <i /><i /><i />
+                    <span className="hwBrowserUrl">{p.domain}</span>
+                  </span>
+                  <span className="hwBrowserScreen">
+                    <img src={p.image} alt="" loading="lazy" />
+                    <span className="hwProjectShine" />
+                  </span>
+                </div>
+                <div className="hwDevicePhone">
+                  <span className="hwDeviceIsland" />
+                  <img src={p.image} alt="" loading="lazy" />
+                </div>
+                <span className="hwShowcaseBadge"><BadgeCheck size={15} /> No ar</span>
+              </div>
+              <div className="hwProjectBody">
+                <span className="hwProjectTag">{p.index} · {p.tag}</span>
+                <h3>{p.name}</h3>
+                <p className="hwProjectResult">{p.result}</p>
+                <p>{p.text}</p>
+                <ul className="hwProjectChips">
+                  {p.chips.map((c) => <li key={c}><Check size={14} /> {c}</li>)}
+                </ul>
+                <div className="hwProjectActions">
+                  <a className="hwPrimary" href={WA_SITE(p.name)} target="_blank" rel="noopener noreferrer">
+                    Quero um site assim <ArrowRight size={17} />
+                  </a>
+                  <a className="hwTextLink" href={p.href} target="_blank" rel="noopener noreferrer">
+                    Abrir projeto <ArrowUpRight size={16} />
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
         <a className="hwTextLink hwScrollReveal" href="/sites">Ver criação de sites <ArrowRight size={16} /></a>
