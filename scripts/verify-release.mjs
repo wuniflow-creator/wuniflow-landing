@@ -1,7 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const src=p=>readFileSync(p,'utf8');
-const home=src('src/main.tsx');
+const home=src('src/main.tsx')+src('src/HomeWhatsApp.tsx');
 const sites=src('src/Sites.tsx');
 const diag=src('src/Diagnostico.tsx');
 const routes=JSON.parse(src('vercel.json'));
@@ -10,9 +10,9 @@ for(const [path,html] of [['/sites','/sites/index.html'],['/diagnostico','/diagn
  assert.ok(routes.rewrites.some(x=>x.source===path&&x.destination===html),'Missing route '+path);
 }
 assert.ok(home.includes("href=\"/sites\""),'Home must link to Sites');
-assert.ok(home.includes("href=\"/diagnostico\""),'Home must link to Diagnostico');
-assert.ok(home.includes('HeroFilm'),'Hero missing');
-assert.ok(home.includes('PortfolioCarousel'),'PortfolioCarousel missing');
+assert.ok(home.includes('Seu WhatsApp vendendo'),'Home headline missing');
+assert.ok(home.includes('wa.me/5561981240476'),'Home WhatsApp CTA missing');
+assert.ok(!home.includes('automação com IA'),'Home must not lead with IA');
 assert.ok(sites.includes("fetch('/api/site-leads'"),'Site leads endpoint changed');
 assert.ok(diag.includes("fetch('/api/leads'"),'Diagnostico leads endpoint changed');
 assert.ok(sites.includes('wa.me/5561981240476'),'Sales WhatsApp number missing');

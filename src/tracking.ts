@@ -51,7 +51,7 @@ export function initializeTracking(): void {
         .toLocaleLowerCase('pt-BR');
 
       if (
-        ['agendar diagnóstico', 'mapear minha operação', 'iniciar diagnóstico'].some((cta) =>
+        ['agendar diagnóstico', 'mapear minha operação', 'iniciar diagnóstico', 'ver funcionando', 'quero uma demonstração', 'perguntar o valor'].some((cta) =>
           label.includes(cta),
         )
       ) {
