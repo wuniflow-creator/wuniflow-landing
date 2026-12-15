@@ -13,21 +13,21 @@ const organization = {
   url: ORIGIN + '/',
   logo: ORIGIN + '/assets/wuniflow-logo-oficial.png',
   image: social,
-  description: 'Desenvolvimento de sistemas sob medida, automações com inteligência artificial, sites e soluções para operações comerciais.',
+  description: 'Seu WhatsApp atende na hora, tira dúvida e fecha pedido, mesmo à noite e no domingo, sem contratar ninguém.',
   areaServed: { '@type': 'Country', name: 'Brasil' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'contato@wuniflow.site', availableLanguage: 'Portuguese' },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Serviços Wuniflow',
-    itemListElement: ['Sistemas sob medida','Automação empresarial e inteligência artificial','Trade Marketing e Field Sales','Criação de sites e landing pages'].map(name => ({ '@type':'OfferCatalog', name }))
+    itemListElement: ['Atendimento e vendas pelo WhatsApp','Criação de sites e landing pages','Sistemas sob medida'].map(name => ({ '@type':'OfferCatalog', name }))
   }
 };
 const pages = [
   {
     path:'/', index:true,
-    title:'Software Sob Medida e Automação Empresarial | Wuniflow',
-    description:'Desenvolvemos sistemas sob medida, automações com IA, soluções para Trade Marketing e sites profissionais para empresas.',
-    schema:[organization,{ '@context':'https://schema.org','@type':'WebSite','@id':ORIGIN+'/#website',name:'Wuniflow Automations',url:ORIGIN+'/',inLanguage:'pt-BR',publisher:{'@id':ORIGIN+'/#organization'} }]
+    title:'Seu WhatsApp vendendo enquanto você dorme | Wuniflow',
+    description:'Seu WhatsApp responde na hora, tira dúvida e fecha pedido, mesmo à noite e no domingo. Sem contratar ninguém. Veja funcionando no seu número.',
+    schema:[organization,{ '@context':'https://schema.org','@type':'WebSite','@id':ORIGIN+'/#website',name:'Wuniflow Soluções Digitais',url:ORIGIN+'/',inLanguage:'pt-BR',publisher:{'@id':ORIGIN+'/#organization'} }]
   },
   {
     path:'/sites', index:true,
