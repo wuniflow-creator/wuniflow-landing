@@ -270,11 +270,4 @@ footer>small{color:#9a8bab!important}
 .hwNotif span{flex:1;display:flex;flex-direction:column}
 .hwNotif b{font:800 14px Manrope,sans-serif}.hwNotif small{color:#aebac1;font:600 12.5px Manrope,sans-serif}
 .hwNotif em{font:600 11.5px Manrope,sans-serif;color:#8696a0;font-style:normal}
-.hwPriceCard{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:clamp(30px,5vw,56px);border-radius:34px;border:1px solid #eadff2;background:#fff;box-shadow:0 30px 80px rgba(76,18,133,.10)}
-.hwPriceCard .hwProof{margin-top:22px;flex-direction:column;gap:12px}
-.hwPriceBox{text-align:center;padding:34px 26px;border-radius:26px;background:linear-gradient(160deg,#fbf4ff,#fff);border:1.5px dashed #d9b8ef}
-.hwPriceBox small{font:800 12px Manrope,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#8a6aa8}
-.hwPriceBox strong{display:block;margin:12px 0 20px;font:800 clamp(30px,4vw,42px)/1.1 Outfit,sans-serif;background:linear-gradient(92deg,#6d16c9,#d4149b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hwPriceBox span{display:block;margin-top:14px;color:#5d526b;font:600 13px Manrope,sans-serif}
-@media(max-width:900px){.hwCompareGrid,.hwCalcCard,.hwWakeGrid,.hwPriceCard{grid-template-columns:1fr}}
 @media(max-width:560px){.hwStats{flex-direction:column}.hwStats>div+div{border-left:0;border-top:1px solid #f0e4f7}.hwMiniChat{min-height:0}}

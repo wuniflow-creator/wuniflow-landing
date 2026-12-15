@@ -182,30 +182,6 @@ function WakeScene() {
   );
 }
 
-function PriceSection() {
-  return (
-    <section className="hwSection hwPrice" id="preco" aria-labelledby="hw-price-title">
-      <div className="hwPriceCard hwScrollReveal">
-        <div>
-          <span className="hwKicker">Investimento</span>
-          <h2 id="hw-price-title">Valor sob medida para o <em>seu atendimento</em></h2>
-          <p className="hwLead">O valor depende do tamanho do seu atendimento: quantas mensagens você recebe, seus produtos e horários. Sem pacote empurrado e sem surpresa — chama que eu te passo o seu, sem compromisso.</p>
-          <ul className="hwProof">
-            <li><Check size={15}/> Montado com seus produtos e preços</li>
-            <li><Check size={15}/> Funciona no número que você já usa</li>
-            <li><Check size={15}/> Você entra na conversa quando quiser</li>
-          </ul>
-        </div>
-        <div className="hwPriceBox">
-          <small>Para o seu negócio</small>
-          <strong>Chama que<br />eu te passo</strong>
-          <a className="hwPrimary" href={WA_PRICE} target="_blank" rel="noopener noreferrer">Perguntar o valor para o meu caso <ArrowRight size={18}/></a>
-          <span>Resposta no WhatsApp, sem compromisso</span>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 const pains = [
   { icon: Clock3, time: '14:00', title: 'Mensagem sem resposta', text: 'Cliente pergunta o preço, ninguém vê a tempo, ele some — e compra de quem respondeu primeiro.' },
@@ -446,8 +422,6 @@ export default function HomeWhatsApp() {
           ))}
         </div>
       </section>
-
-      <PriceSection />
 
       {/* DÚVIDAS */}
       <section className="hwSection hwFaq" id="duvidas" aria-labelledby="hw-faq-title">
