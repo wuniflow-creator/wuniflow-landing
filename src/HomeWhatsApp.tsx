@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowRight, ArrowUpRight, BadgeCheck, BatteryFull, BellRing, CalendarClock, Check, CheckCheck,
   ChevronDown, Clock3, MessageCircle, Mic, MoonStar, MoreVertical, Paperclip, Phone, Play,
-  Scissors, ShoppingBag, Signal, Smile, Sparkles, Store, Users, Video, Wifi, Wrench, Zap,
+  Scissors, ShoppingBag, Signal, Smile, Sparkles, Store, Sunrise, TrendingDown, Users, Video, Wifi, Wrench, X, Zap,
 } from 'lucide-react';
 import './HomeWhatsApp.css';
 
@@ -92,6 +92,121 @@ function PhoneDemo({ variant = 'hero' }: { variant?: 'hero' | 'demo' }) {
   );
 }
 
+/** Mini celular WhatsApp para antes/depois e cena ilustrativa. */
+function MiniPhone({ tone, label, children }: { tone: 'bad' | 'good' | 'wake'; label: string; children: React.ReactNode }) {
+  return (
+    <div className={`hwMiniWrap hwMini-${tone}`}>
+      <span className="hwMiniLabel">{tone === 'bad' ? <X size={15}/> : <Check size={15}/>} {label}</span>
+      <div className="hwMiniPhone" role="img" aria-label={label}>
+        <div className="hwMiniScreen">
+          <div className="hwMiniHeader"><span className="hwAvatar">S{tone !== 'bad' && <span className="hwOnlineDot"/>}</span>
+            <span className="hwWaWho"><b>Seu negócio</b><small>{tone === 'bad' ? 'visto por último às 13:58' : 'online agora'}</small></span></div>
+          <div className="hwMiniChat">{children}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BeforeAfter() {
+  return (
+    <section className="hwSection hwCompare" aria-labelledby="hw-compare-title">
+      <div className="hwHead hwScrollReveal">
+        <span className="hwKicker">Antes × depois</span>
+        <h2 id="hw-compare-title">A mesma mensagem.<br /><em>Dois finais bem diferentes.</em></h2>
+      </div>
+      <div className="hwCompareGrid">
+        <div className="hwScrollReveal"><MiniPhone tone="bad" label="Sem Wuniflow">
+          <p className="hwMsg hwIn">Oi! Quanto custa?<span className="hwMeta">14:00</span></p>
+          <p className="hwWaitChip"><Clock3 size={14}/> esperando resposta…</p>
+          <p className="hwMsg hwOut hwMsgLate">Oi! Desculpa a demora, ainda quer?<span className="hwMeta">16:00 <Ticks/></span></p>
+          <p className="hwGoneChip">Visualizou às 16:02 · não respondeu</p>
+        </MiniPhone><p className="hwCompareNote hwNoteBad">2 horas de espera. O cliente comprou de quem respondeu primeiro.</p></div>
+        <div className="hwScrollReveal"><MiniPhone tone="good" label="Com Wuniflow">
+          <p className="hwMsg hwIn">Oi! Quanto custa?<span className="hwMeta">14:00</span></p>
+          <p className="hwMsg hwOut">Oi! Te passo o preço agora e já deixo pronto para você 😊<span className="hwMeta">14:00 <Ticks/></span></p>
+          <div className="hwMsg hwOut hwOrderCard"><span className="hwOrderTop"><BadgeCheck size={16}/> Pedido fechado</span>
+            <span className="hwOrderLine"><span>Pagamento</span><b>Pix confirmado</b></span><span className="hwMeta">14:01 <Ticks/></span></div>
+        </MiniPhone><p className="hwCompareNote hwNoteGood">Resposta na hora, dúvida tirada e pedido fechado em 1 minuto.</p></div>
+      </div>
+    </section>
+  );
+}
+
+function LossCalculator() {
+  const [msgs, setMsgs] = React.useState(10);
+  const [ticket, setTicket] = React.useState(80);
+  const monthly = Math.round(msgs * 4.33 * ticket);
+  const fmt = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  return (
+    <section className="hwSection hwCalc" aria-labelledby="hw-calc-title">
+      <div className="hwCalcCard hwScrollReveal">
+        <div>
+          <span className="hwKicker"><TrendingDown size={14}/> Faça as contas</span>
+          <h2 id="hw-calc-title">Quanto pode estar <em>escapando</em> pelo WhatsApp?</h2>
+          <p className="hwLead">Arraste e veja uma estimativa do valor em risco quando a resposta demora.</p>
+          <label className="hwRange"><span>Mensagens sem resposta por semana <b>{msgs}</b></span>
+            <input type="range" min={1} max={60} value={msgs} onChange={(e) => setMsgs(+e.target.value)} aria-label="Mensagens sem resposta por semana" /></label>
+          <label className="hwRange"><span>Valor médio de cada venda <b>{fmt(ticket)}</b></span>
+            <input type="range" min={20} max={500} step={10} value={ticket} onChange={(e) => setTicket(+e.target.value)} aria-label="Valor médio de cada venda" /></label>
+        </div>
+        <div className="hwCalcResult" aria-live="polite">
+          <small>Estimativa de vendas em risco por mês</small>
+          <strong>{fmt(monthly)}</strong>
+          <p>Simulação simples: mensagens sem resposta × valor médio × semanas do mês. Não é promessa de resultado — nem toda mensagem viraria venda. É só para você enxergar o tamanho do vazamento.</p>
+          <a className="hwPrimary" href={WA_MAIN} target="_blank" rel="noopener noreferrer">Quero parar de perder venda <ArrowRight size={18}/></a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WakeScene() {
+  return (
+    <section className="hwSection hwWake" aria-labelledby="hw-wake-title">
+      <div className="hwWakeGrid">
+        <div className="hwScrollReveal">
+          <span className="hwKicker"><Sunrise size={14}/> Cena ilustrativa</span>
+          <h2 id="hw-wake-title">Você acorda.<br /><em>O pedido já está fechado.</em></h2>
+          <p className="hwLead">É assim que a manhã pode começar: cliente atendido de madrugada, Pix confirmado e você só confere e entrega. Ilustração do funcionamento — sem depoimento inventado.</p>
+          <a className="hwTextLink" href={WA_DEMO} target="_blank" rel="noopener noreferrer">Ver essa cena com os meus produtos <ArrowRight size={16}/></a>
+        </div>
+        <div className="hwScrollReveal"><MiniPhone tone="wake" label="Ilustração: notificações ao acordar">
+          <p className="hwNotif"><MessageCircle size={15}/><span><b>WhatsApp</b><small>Cliente atendido às 23:17</small></span><em>23:17</em></p>
+          <p className="hwNotif"><Zap size={15}/><span><b>Pix confirmado</b><small>Pedido fechado e reservado</small></span><em>23:18</em></p>
+          <p className="hwMsg hwIn">Obrigado! Amanhã passo aí 🙏<span className="hwMeta">23:18</span></p>
+          <p className="hwWakeChip"><Sunrise size={15}/> 07:00 — bom dia, venda feita</p>
+        </MiniPhone></div>
+      </div>
+    </section>
+  );
+}
+
+function PriceSection() {
+  return (
+    <section className="hwSection hwPrice" id="preco" aria-labelledby="hw-price-title">
+      <div className="hwPriceCard hwScrollReveal">
+        <div>
+          <span className="hwKicker">Investimento</span>
+          <h2 id="hw-price-title">Valor sob medida para o <em>seu atendimento</em></h2>
+          <p className="hwLead">O valor depende do tamanho do seu atendimento: quantas mensagens você recebe, seus produtos e horários. Sem pacote empurrado e sem surpresa — chama que eu te passo o seu, sem compromisso.</p>
+          <ul className="hwProof">
+            <li><Check size={15}/> Montado com seus produtos e preços</li>
+            <li><Check size={15}/> Funciona no número que você já usa</li>
+            <li><Check size={15}/> Você entra na conversa quando quiser</li>
+          </ul>
+        </div>
+        <div className="hwPriceBox">
+          <small>Para o seu negócio</small>
+          <strong>Chama que<br />eu te passo</strong>
+          <a className="hwPrimary" href={WA_PRICE} target="_blank" rel="noopener noreferrer">Perguntar o valor para o meu caso <ArrowRight size={18}/></a>
+          <span>Resposta no WhatsApp, sem compromisso</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const pains = [
   { icon: Clock3, time: '14:00', title: 'Mensagem sem resposta', text: 'Cliente pergunta o preço, ninguém vê a tempo, ele some — e compra de quem respondeu primeiro.' },
   { icon: MoonStar, time: '22:41', title: 'Fora do horário', text: 'À noite, no domingo e no feriado a venda acontece sem você. Seu WhatsApp não precisa dormir junto.' },
@@ -176,6 +291,15 @@ export default function HomeWhatsApp() {
         y: -26, ease: 'none',
         scrollTrigger: { trigger: '.hwDemo', start: 'top bottom', end: 'bottom top', scrub: 0.6 },
       });
+      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
+        const target = Number(el.dataset.count || 0); const obj = { v: 0 };
+        gsap.to(obj, { v: target, duration: 1.4, ease: 'power3.out', delay: 0.4,
+          onUpdate: () => { el.textContent = String(Math.round(obj.v)); } });
+      });
+      gsap.utils.toArray<HTMLElement>('.hwMiniPhone').forEach((phone) => {
+        gsap.to(phone, { y: -18, ease: 'none',
+          scrollTrigger: { trigger: phone, start: 'top bottom', end: 'bottom top', scrub: 0.7 } });
+      });
       gsap.to('.hwHeroOrbA', {
         y: 70, x: -30, ease: 'none',
         scrollTrigger: { trigger: '.hwHero', start: 'top top', end: 'bottom top', scrub: 0.8 },
@@ -225,9 +349,12 @@ export default function HomeWhatsApp() {
               </a>
               <a className="hwSecondary" href="#demonstracao"><Play size={16} /> Ver a demonstração</a>
             </div>
+            <div className="hwStats hwReveal" aria-label="Resumo do atendimento">
+              <div><strong><span data-count="24">24</span>h</strong><small>atendendo, todo dia</small></div>
+              <div><strong>segundos</strong><small>para a primeira resposta</small></div>
+              <div><strong>seu número</strong><small>sem trocar o WhatsApp</small></div>
+            </div>
             <ul className="hwProof hwReveal">
-              <li><Check size={15} /> Atende em segundos</li>
-              <li><Check size={15} /> Funciona no seu número</li>
               <li><Check size={15} /> Passa para você quando o cliente quer falar com gente</li>
             </ul>
           </div>
@@ -264,6 +391,9 @@ export default function HomeWhatsApp() {
         </div>
       </section>
 
+      <BeforeAfter />
+      <LossCalculator />
+
       {/* DEMONSTRAÇÃO — seção escura de contraste */}
       <section className="hwDemo" id="demonstracao" aria-labelledby="hw-demo-title">
         <div className="hwDemoMesh" aria-hidden="true"><span className="hwDemoOrb" /><span className="hwHeroGrid hwGridDark" /></div>
@@ -284,6 +414,8 @@ export default function HomeWhatsApp() {
           <PhoneDemo variant="demo" />
         </div>
       </section>
+
+      <WakeScene />
 
       {/* COMO FUNCIONA */}
       <section className="hwSection" id="como-funciona" aria-labelledby="hw-how-title">
@@ -314,6 +446,8 @@ export default function HomeWhatsApp() {
           ))}
         </div>
       </section>
+
+      <PriceSection />
 
       {/* DÚVIDAS */}
       <section className="hwSection hwFaq" id="duvidas" aria-labelledby="hw-faq-title">
