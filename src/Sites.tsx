@@ -2,6 +2,8 @@ import React from 'react';
 import './sites.css';
 import {ArrowLeft,ArrowRight,Building2,CheckCircle2,Clock3,FileText,Headphones,LayoutTemplate,MessageCircle,PackageOpen,PanelsTopLeft,ShieldCheck,ShoppingCart,SlidersHorizontal,Sparkles,Zap} from 'lucide-react';
 
+const WUNIFLOW_HOME = "https://www.wuniflow.site/";
+
 type State={
   tipo:string; objetivo:string; segmento:string; estrutura:string[]; estilo:string; recursos:string[];
   textos:string; imagens:string; dominio:string; prazo:string; nome:string; empresa:string; whatsapp:string; email:string; observacoes:string;
@@ -98,10 +100,10 @@ export default function Sites(){
     : 'Olá! Vim pelo configurador de soluções digitais da WuniFlow. Tenho interesse em '+s.tipo+'. Meu objetivo é '+s.objetivo+'. Gostaria de orientação para meu projeto.';
   const whatsappHref='https://wa.me/5561981240476?text='+encodeURIComponent(whatsappMessage);
 
-  if(done)return <div className="sitesPage"><div className="sitesDone"><CheckCircle2/><span>BRIEFING RECEBIDO</span><h1>Seu projeto já está com a Wuniflow.</h1><p>Registramos suas escolhas. Agora você pode abrir o WhatsApp com a conversa iniciada.</p><a className="sitesPrimary" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle/> Continuar no WhatsApp</a><a href="/">Voltar para a Wuniflow</a></div></div>;
+  if(done)return <div className="sitesPage"><div className="sitesDone"><CheckCircle2/><span>BRIEFING RECEBIDO</span><h1>Seu projeto já está com a Wuniflow.</h1><p>Registramos suas escolhas. Agora você pode abrir o WhatsApp com a conversa iniciada.</p><a className="sitesPrimary" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle/> Continuar no WhatsApp</a><a href={WUNIFLOW_HOME}>Voltar para a Wuniflow</a></div></div>;
 
   return <div className="sitesPage">
-    <header className="sitesHeader"><div className="sitesHeaderInner"><a className="sitesBrand" href="/"><b>W</b><span>WUNIFLOW<small>SITES</small></span></a><a className="sitesMobileHome" href="/" aria-label="Ir para a página inicial da Wuniflow">← Página inicial</a><nav className="sitesTopNav"><a className="sitesHomeLink" href="/" aria-label="Voltar para a página principal da Wuniflow"><span className="sitesHomeLong">← Página principal</span><span className="sitesHomeShort">← Página inicial</span></a><a href="/diagnostico">Sistemas e aplicativos</a><span></span><a className="sitesExpertCta" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle/><span className="sitesExpertLong">Fale com um especialista</span><span className="sitesExpertShort">Especialista</span></a></nav></div></header>
+    <header className="sitesHeader"><div className="sitesHeaderInner"><a className="sitesBrand" href={WUNIFLOW_HOME}><b>W</b><span>WUNIFLOW<small>SITES</small></span></a><a className="sitesMobileHome" href={WUNIFLOW_HOME} aria-label="Ir para a página inicial da Wuniflow">← Página inicial</a><nav className="sitesTopNav"><a className="sitesHomeLink" href={WUNIFLOW_HOME} aria-label="Voltar para a página principal da Wuniflow"><span className="sitesHomeLong">← Página principal</span><span className="sitesHomeShort">← Página inicial</span></a><a href="/diagnostico">Sistemas e aplicativos</a><span></span><a className="sitesExpertCta" href={whatsappHref} target="_blank" rel="noreferrer"><MessageCircle/><span className="sitesExpertLong">Fale com um especialista</span><span className="sitesExpertShort">Especialista</span></a></nav></div></header>
     <main className="sitesShell">
       <section className="sitesHero">
         <div className="sitesHeroCopy">
