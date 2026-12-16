@@ -2,7 +2,7 @@ import React from 'react';
 import './sites.css';
 import {ArrowLeft,ArrowRight,Building2,CheckCircle2,Clock3,FileText,Headphones,LayoutTemplate,MessageCircle,PackageOpen,PanelsTopLeft,ShieldCheck,ShoppingCart,SlidersHorizontal,Sparkles,Zap} from 'lucide-react';
 
-const WUNIFLOW_HOME = "https://www.wuniflow.site/";
+const WUNIFLOW_HOME = "https://wuniflow.com.br/";
 
 type State={
   tipo:string; objetivo:string; segmento:string; estrutura:string[]; estilo:string; recursos:string[];
